@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Learn about the digital media student behind this portfolio.">
+    <title>About Me | My Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --portfolio-bg: #111111;
+        --portfolio-red: #ff3b4e;
+        --portfolio-muted: #a7a7a7;
+      }
+
+      body {
+        animation: page-fade-in 0.5s ease both;
+        min-height: 100vh;
+        background-color: var(--portfolio-bg);
+        background-image: url("bg-about.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #f5f5f5;
+      }
+
+      @keyframes page-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .navbar {
+        background: rgba(17, 17, 17, 0.94);
+      }
+
+      .navbar-brand,
+      .nav-link.active,
+      .nav-link:hover,
+      .nav-link:focus {
+        color: var(--portfolio-red);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .navbar .navbar-nav .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: fit-content;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid rgba(255, 59, 78, 0.35);
+        background: rgba(255, 59, 78, 0.04);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .navbar .navbar-nav .nav-link::after {
+        content: "";
+        width: 0;
+        height: 1em;
+        background: var(--portfolio-red);
+        box-shadow: 0 0 0.6rem var(--portfolio-red);
+        opacity: 0;
+      }
+
+      .navbar .navbar-nav .nav-link:hover::after,
+      .navbar .navbar-nav .nav-link:focus-visible::after {
+        width: 0.55em;
+        opacity: 1;
+        animation: terminal-cursor 900ms steps(2, start) infinite;
+      }
+
+      .navbar .navbar-nav .nav-link:hover,
+      .navbar .navbar-nav .nav-link:focus-visible,
+      .navbar .navbar-nav .nav-link.active {
+        border-color: var(--portfolio-red);
+        background: rgba(255, 59, 78, 0.12);
+        box-shadow: 0 0 0.8rem rgba(255, 59, 78, 0.35);
+        color: var(--portfolio-red);
+      }
+
+      @keyframes terminal-cursor {
+        to { opacity: 0; }
+      }
+
+      .about-hero {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 72px);
+        background: transparent;
+      }
+
+      .profile-card {
+        width: min(100%, 25rem);
+        border: 1px solid var(--portfolio-red);
+        border-radius: 1rem;
+        background: rgba(15, 15, 15, 0.94);
+        box-shadow: 0 0 1rem rgba(255, 59, 78, 0.45), 0 0 2.5rem rgba(255, 59, 78, 0.2);
+      }
+
+      .profile-image {
+        width: 7rem;
+        height: 7rem;
+        border: 2px solid var(--portfolio-red);
+        object-fit: cover;
+      }
+
+      .profile-role {
+        color: var(--portfolio-red);
+        letter-spacing: 0.08em;
+      }
+
+      .profile-skills {
+        color: var(--portfolio-muted);
+        line-height: 1.8;
+      }
+
+      .about-content {
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid var(--portfolio-red);
+        border-radius: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(6px);
+      }
+
+      .eyebrow {
+        color: var(--portfolio-red);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .about-hero h1 {
+        font-size: clamp(2.5rem, 7vw, 5.5rem);
+        font-weight: 800;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+
+      .about-hero h1 span {
+        color: var(--portfolio-red);
+      }
+
+      .about-copy {
+        max-width: 850px;
+        color: var(--portfolio-muted);
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        line-height: 1.75;
+      }
+
+      .next-page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 1.5rem;
+        border: 3px solid var(--portfolio-red);
+        background: transparent;
+        box-shadow: 0 0 1rem rgba(255, 59, 78, 0.3);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-decoration: none;
+        transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .next-page-link:hover,
+      .next-page-link:focus-visible {
+        background-color: var(--portfolio-red);
+        box-shadow: 0 0 1.5rem rgba(255, 59, 78, 0.75);
+        color: #111111;
+        animation: next-page-glitch 350ms steps(2, end);
+      }
+
+      @keyframes next-page-glitch {
+        25% { transform: translateX(-2px); }
+        50% { transform: translateX(2px); }
+        75% { transform: translateX(-1px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body {
+          animation: none;
+        }
+
+        .next-page-link:hover,
+        .next-page-link:focus-visible {
+          animation: none;
+        }
+
+        .navbar .navbar-nav .nav-link:hover::after,
+        .navbar .navbar-nav .nav-link:focus-visible::after {
+          animation: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary border-opacity-25 sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MY<span aria-hidden="true">/</span>PORTFOLIO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">[ HOME ]</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">[ ABOUT ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="glitch.html">[ GLITCH ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="meme.html">[ MEME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="3d.html">[ 3D ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="netart.html">[ NET ART ]</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="about-hero">
+        <div class="container py-5 py-lg-5">
+          <div class="about-content">
+            <p class="about-copy mb-4">
+              I am a digital media student who loves creative coding, video editing, and making
+              weird, spooky websites. I enjoy mixing art and technology to build playful,
+              unexpected experiences.
+            </p>
+            <p class="about-copy mb-0">
+              I became interested in digital art during a high school video project. Since then,
+              I’ve explored glitch art, 3D modeling, and net art. In the future, I hope to turn
+              these skills into a career in creative media.
+            </p>
+          </div>
+        </div>
+        <div class="container d-flex flex-column align-items-center justify-content-center mt-auto gap-4 pb-5">
+          <section class="card profile-card text-center text-light" aria-labelledby="profile-name">
+            <div class="card-body p-4">
+              <img class="profile-image rounded-circle mb-3" src="profile.jpg" alt="Arsh Sharma">
+              <h2 class="h3 mb-1" id="profile-name">Arsh Sharma</h2>
+              <p class="profile-role mb-3">Digital Media Artist</p>
+              <p class="profile-skills mb-0">3D Modeling &bull; Glitch Art &bull; Web Design</p>
+            </div>
+          </section>
+          <a class="next-page-link" href="glitch.html">NEXT: GLITCH ART &gt;</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

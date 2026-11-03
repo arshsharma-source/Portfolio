@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="A look at internet humor and meme culture.">
+    <title>Meme Project | My Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --portfolio-bg: #111111;
+        --portfolio-red: #ff3b4e;
+        --portfolio-muted: #a7a7a7;
+      }
+
+      body {
+        animation: page-fade-in 0.5s ease both;
+        min-height: 100vh;
+        background-color: var(--portfolio-bg);
+        background-image: url("bg-meme.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #f5f5f5;
+      }
+
+      @keyframes page-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .navbar {
+        background: rgba(17, 17, 17, 0.94);
+      }
+
+      .navbar-brand,
+      .nav-link.active,
+      .nav-link:hover,
+      .nav-link:focus {
+        color: var(--portfolio-red);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .navbar .navbar-nav .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: fit-content;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid rgba(255, 59, 78, 0.35);
+        background: rgba(255, 59, 78, 0.04);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .navbar .navbar-nav .nav-link::after {
+        content: "";
+        width: 0;
+        height: 1em;
+        background: var(--portfolio-red);
+        box-shadow: 0 0 0.6rem var(--portfolio-red);
+        opacity: 0;
+      }
+
+      .navbar .navbar-nav .nav-link:hover::after,
+      .navbar .navbar-nav .nav-link:focus-visible::after {
+        width: 0.55em;
+        opacity: 1;
+        animation: terminal-cursor 900ms steps(2, start) infinite;
+      }
+
+      .navbar .navbar-nav .nav-link:hover,
+      .navbar .navbar-nav .nav-link:focus-visible,
+      .navbar .navbar-nav .nav-link.active {
+        border-color: var(--portfolio-red);
+        background: rgba(255, 59, 78, 0.12);
+        box-shadow: 0 0 0.8rem rgba(255, 59, 78, 0.35);
+        color: var(--portfolio-red);
+      }
+
+      @keyframes terminal-cursor {
+        to { opacity: 0; }
+      }
+
+      .meme-section {
+        min-height: calc(100vh - 72px);
+        background: transparent;
+      }
+
+      .meme-content {
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid var(--portfolio-red);
+        border-radius: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(6px);
+      }
+
+      .eyebrow {
+        color: var(--portfolio-red);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .meme-section h1 {
+        font-size: clamp(2.5rem, 7vw, 5.5rem);
+        font-weight: 800;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+
+      .meme-section h1 span {
+        color: var(--portfolio-red);
+      }
+
+      .viral-alert {
+        margin-top: 2rem;
+        color: #f5f5f5;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.7;
+      }
+
+      .viral-alert h2 {
+        margin-bottom: 1rem;
+        color: var(--portfolio-red);
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        animation: viral-glow 4s ease-in-out infinite;
+      }
+
+      .viral-alert p {
+        margin-bottom: 1rem;
+      }
+
+      .viral-alert p:last-child {
+        margin-bottom: 0;
+      }
+
+      .viral-alert strong {
+        color: var(--portfolio-red);
+      }
+
+      @keyframes viral-glow {
+        0%, 100% { text-shadow: 0 0 0.2rem rgba(255, 59, 78, 0.3); }
+        50% { text-shadow: 0 0 1rem rgba(255, 59, 78, 0.9); }
+      }
+
+      .next-page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2rem;
+        padding: 1rem 1.5rem;
+        border: 3px solid var(--portfolio-red);
+        background: transparent;
+        box-shadow: 0 0 1rem rgba(255, 59, 78, 0.3);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-decoration: none;
+        transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .next-page-link:hover,
+      .next-page-link:focus-visible {
+        background-color: var(--portfolio-red);
+        box-shadow: 0 0 1.5rem rgba(255, 59, 78, 0.75);
+        color: #111111;
+        animation: next-page-glitch 350ms steps(2, end);
+      }
+
+      @keyframes next-page-glitch {
+        25% { transform: translateX(-2px); }
+        50% { transform: translateX(2px); }
+        75% { transform: translateX(-1px); }
+      }
+
+      .project-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border: 2px solid var(--portfolio-red);
+        background: #191919;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body {
+          animation: none;
+        }
+
+        .navbar .navbar-nav .nav-link:hover::after,
+        .navbar .navbar-nav .nav-link:focus-visible::after {
+          animation: none;
+        }
+
+        .viral-alert h2 {
+          animation: none;
+        }
+
+        .next-page-link:hover,
+        .next-page-link:focus-visible {
+          animation: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary border-opacity-25 sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MY<span aria-hidden="true">/</span>PORTFOLIO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">[ HOME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">[ ABOUT ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="glitch.html">[ GLITCH ]</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="meme.html">[ MEME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="3d.html">[ 3D ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="netart.html">[ NET ART ]</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="meme-section py-5">
+        <div class="container py-lg-5">
+          <div class="meme-content">
+            <h1 class="mb-4"><span>Meme</span> Project</h1>
+            <img class="project-img rounded-3" src="meme.jpg" alt="Meme project artwork" loading="lazy">
+            <section class="viral-alert" aria-labelledby="viral-alert-title">
+              <h2 id="viral-alert-title">VIRAL ALERT.</h2>
+              <p><strong>PROJECT:</strong> MEME CULTURE.</p>
+              <p><strong>PROCESS:</strong> I took the classic 'This is Fine' meme and customized it to represent the pain of losing hours of work because I trusted the software. It's a relatable digital joke.</p>
+            </section>
+            <a class="next-page-link" href="3d.html">NEXT: 3D SPACES &gt;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

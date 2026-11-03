@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Explore Naruto Space, an interactive 3D environment.">
+    <title>Virtual Space: Naruto Space | My Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --portfolio-bg: #111111;
+        --portfolio-red: #ff3b4e;
+        --portfolio-muted: #a7a7a7;
+      }
+
+      body {
+        animation: page-fade-in 0.5s ease both;
+        min-height: 100vh;
+        background-color: var(--portfolio-bg);
+        background-image: url("bg.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #f5f5f5;
+      }
+
+      @keyframes page-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .navbar {
+        background: rgba(17, 17, 17, 0.94);
+      }
+
+      .navbar-brand,
+      .nav-link.active,
+      .nav-link:hover,
+      .nav-link:focus {
+        color: var(--portfolio-red);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .navbar .navbar-nav .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: fit-content;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid rgba(255, 59, 78, 0.35);
+        background: rgba(255, 59, 78, 0.04);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .navbar .navbar-nav .nav-link::after {
+        content: "";
+        width: 0;
+        height: 1em;
+        background: var(--portfolio-red);
+        box-shadow: 0 0 0.6rem var(--portfolio-red);
+        opacity: 0;
+      }
+
+      .navbar .navbar-nav .nav-link:hover::after,
+      .navbar .navbar-nav .nav-link:focus-visible::after {
+        width: 0.55em;
+        opacity: 1;
+        animation: terminal-cursor 900ms steps(2, start) infinite;
+      }
+
+      .navbar .navbar-nav .nav-link:hover,
+      .navbar .navbar-nav .nav-link:focus-visible,
+      .navbar .navbar-nav .nav-link.active {
+        border-color: var(--portfolio-red);
+        background: rgba(255, 59, 78, 0.12);
+        box-shadow: 0 0 0.8rem rgba(255, 59, 78, 0.35);
+        color: var(--portfolio-red);
+      }
+
+      @keyframes terminal-cursor {
+        to { opacity: 0; }
+      }
+
+      .virtual-section {
+        min-height: calc(100vh - 72px);
+        background: transparent;
+      }
+
+      .virtual-content {
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid var(--portfolio-red);
+        border-radius: 1rem;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(6px);
+      }
+
+      .eyebrow {
+        color: var(--portfolio-red);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .virtual-section h1 {
+        font-size: clamp(2.5rem, 7vw, 5.5rem);
+        font-weight: 800;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+
+      .virtual-section h1 span {
+        color: var(--portfolio-red);
+      }
+
+      .virtual-copy {
+        max-width: 640px;
+        color: var(--portfolio-muted);
+        font-size: clamp(1.05rem, 2vw, 1.2rem);
+        line-height: 1.75;
+      }
+
+      .project-img {
+        width: 100%;
+        max-height: 560px;
+        object-fit: contain;
+        border: 2px solid var(--portfolio-red);
+        background: #191919;
+      }
+
+      .btn-project {
+        border-color: var(--portfolio-red);
+        background-color: var(--portfolio-red);
+        color: #111111;
+        font-weight: 700;
+      }
+
+      .btn-project:hover,
+      .btn-project:focus-visible {
+        border-color: #ff6574;
+        background-color: #ff6574;
+        color: #111111;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body {
+          animation: none;
+        }
+
+        .navbar .navbar-nav .nav-link:hover::after,
+        .navbar .navbar-nav .nav-link:focus-visible::after {
+          animation: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary border-opacity-25 sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MY<span aria-hidden="true">/</span>PORTFOLIO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">[ HOME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">[ ABOUT ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="glitch.html">[ GLITCH ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="meme.html">[ MEME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="3d.html">[ 3D ]</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="virtual.html">[ VIRTUAL SPACE ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="netart.html">[ NET ART ]</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="virtual-section py-5">
+        <div class="container py-lg-5">
+          <div class="virtual-content">
+            <p class="eyebrow mb-4">Step inside a digital world</p>
+            <h1 class="mb-4">Virtual Space: <span>Naruto Space</span></h1>
+            <p class="virtual-copy mb-5">
+              Naruto Space is an interactive 3D environment where you can explore a virtual
+              world inspired by the Naruto universe.
+            </p>
+            <img class="project-img rounded-3 mb-4" src="virtual.jpg" alt="View of the Naruto Space virtual environment" loading="lazy">
+            <a class="btn btn-lg btn-project px-4 py-3" href="https://newart.city/show/naruto-space-1">Enter the Project</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

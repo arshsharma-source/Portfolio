@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Explore The Midnight Market, a 10-page hypertext dark web Halloween shop.">
+    <title>The Midnight Market | My Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --portfolio-bg: #111111;
+        --portfolio-red: #ff3b4e;
+        --portfolio-muted: #a7a7a7;
+      }
+
+      body {
+        animation: page-fade-in 0.5s ease both;
+        min-height: 100vh;
+        background-color: var(--portfolio-bg);
+        background-image: url("bg-netart.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #f5f5f5;
+      }
+
+      @keyframes page-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .navbar {
+        background: rgba(17, 17, 17, 0.94);
+      }
+
+      .navbar-brand,
+      .nav-link.active,
+      .nav-link:hover,
+      .nav-link:focus {
+        color: var(--portfolio-red);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .navbar .navbar-nav .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: fit-content;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid rgba(255, 59, 78, 0.35);
+        background: rgba(255, 59, 78, 0.04);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .navbar .navbar-nav .nav-link::after {
+        content: "";
+        width: 0;
+        height: 1em;
+        background: var(--portfolio-red);
+        box-shadow: 0 0 0.6rem var(--portfolio-red);
+        opacity: 0;
+      }
+
+      .navbar .navbar-nav .nav-link:hover::after,
+      .navbar .navbar-nav .nav-link:focus-visible::after {
+        width: 0.55em;
+        opacity: 1;
+        animation: terminal-cursor 900ms steps(2, start) infinite;
+      }
+
+      .navbar .navbar-nav .nav-link:hover,
+      .navbar .navbar-nav .nav-link:focus-visible,
+      .navbar .navbar-nav .nav-link.active {
+        border-color: var(--portfolio-red);
+        background: rgba(255, 59, 78, 0.12);
+        box-shadow: 0 0 0.8rem rgba(255, 59, 78, 0.35);
+        color: var(--portfolio-red);
+      }
+
+      @keyframes terminal-cursor {
+        to { opacity: 0; }
+      }
+
+      .market-section {
+        min-height: calc(100vh - 72px);
+        background: transparent;
+      }
+
+      .market-content {
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid var(--portfolio-red);
+        border-radius: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(6px);
+      }
+
+      .eyebrow {
+        color: var(--portfolio-red);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .market-section h1 {
+        font-size: clamp(2.5rem, 7vw, 5.5rem);
+        font-weight: 800;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+
+      .market-section h1 span {
+        color: var(--portfolio-red);
+      }
+
+      .market-copy {
+        max-width: 640px;
+        color: var(--portfolio-muted);
+        font-size: clamp(1.05rem, 2vw, 1.2rem);
+        line-height: 1.75;
+      }
+
+      .netart-preview {
+        display: block;
+        width: 100%;
+        height: clamp(16rem, 42vw, 32rem);
+        object-fit: cover;
+        border: 6px solid var(--portfolio-red);
+        box-shadow: 0 0 1rem rgba(255, 59, 78, 0.7), 0 0 2rem rgba(255, 59, 78, 0.35);
+      }
+
+      .system-override {
+        margin-top: 2rem;
+        color: #f5f5f5;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.7;
+        animation: override-flicker 5s ease-in-out infinite;
+      }
+
+      .system-override h2 {
+        margin-bottom: 1rem;
+        color: var(--portfolio-red);
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+
+      .system-override p {
+        margin-bottom: 1rem;
+      }
+
+      .system-override p:last-child {
+        margin-bottom: 0;
+      }
+
+      .system-override strong {
+        color: var(--portfolio-red);
+      }
+
+      @keyframes override-flicker {
+        0%, 100% { opacity: 1; text-shadow: 0 0 0.2rem rgba(255, 59, 78, 0.2); }
+        48% { opacity: 0.96; text-shadow: 0 0 0.75rem rgba(255, 59, 78, 0.55); }
+        50% { opacity: 0.9; text-shadow: 0 0 0.25rem rgba(255, 59, 78, 0.3); }
+        52% { opacity: 0.98; text-shadow: 0 0 0.8rem rgba(255, 59, 78, 0.6); }
+      }
+
+      .btn-project {
+        border-color: var(--portfolio-red);
+        background-color: var(--portfolio-red);
+        color: #111111;
+        font-weight: 700;
+      }
+
+      .btn-project:hover,
+      .btn-project:focus-visible {
+        border-color: #ff6574;
+        background-color: #ff6574;
+        color: #111111;
+      }
+
+      .next-page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2rem;
+        padding: 1rem 1.5rem;
+        border: 3px solid var(--portfolio-red);
+        background: transparent;
+        box-shadow: 0 0 1rem rgba(255, 59, 78, 0.3);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-decoration: none;
+        transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .next-page-link:hover,
+      .next-page-link:focus-visible {
+        background-color: var(--portfolio-red);
+        box-shadow: 0 0 1.5rem rgba(255, 59, 78, 0.75);
+        color: #111111;
+        animation: next-page-glitch 350ms steps(2, end);
+      }
+
+      @keyframes next-page-glitch {
+        25% { transform: translateX(-2px); }
+        50% { transform: translateX(2px); }
+        75% { transform: translateX(-1px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body {
+          animation: none;
+        }
+
+        .navbar .navbar-nav .nav-link:hover::after,
+        .navbar .navbar-nav .nav-link:focus-visible::after {
+          animation: none;
+        }
+
+        .system-override {
+          animation: none;
+        }
+
+        .next-page-link:hover,
+        .next-page-link:focus-visible {
+          animation: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary border-opacity-25 sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MY<span aria-hidden="true">/</span>PORTFOLIO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">[ HOME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">[ ABOUT ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="glitch.html">[ GLITCH ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="meme.html">[ MEME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="3d.html">[ 3D ]</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="netart.html">[ NET ART ]</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="market-section py-5">
+        <div class="container py-lg-5">
+          <div class="market-content">
+            <p class="eyebrow mb-4">A web of Halloween curiosities</p>
+            <h1 class="mb-4">The <span>Midnight</span> Market</h1>
+            <p class="market-copy mb-5">
+              The Midnight Market is a 10-page hypertext dark web Halloween shop. Follow its
+              links through a shadowy marketplace filled with eerie seasonal curiosities.
+            </p>
+            <img class="netart-preview rounded-3 mb-4" src="netart-preview.jpg" alt="Preview of The Midnight Market project" loading="lazy">
+            <a class="btn btn-lg btn-project px-4 py-3" href="https://arshsharma-source.github.io/darknet-archive/">Enter the Project</a>
+            <section class="system-override" aria-labelledby="system-override-title">
+              <h2 id="system-override-title">SYSTEM OVERRIDE</h2>
+              <p><strong>PROJECT:</strong> THE MIDNIGHT MARKET.</p>
+              <p><strong>PROCESS:</strong> I created a 10-page hypertext Halloween shop, linking shadowy pages into an eerie digital marketplace.</p>
+            </section>
+            <a class="next-page-link" href="index.html">BACK TO HOME &gt;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

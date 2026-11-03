@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Explore 3D models and virtual spaces created through digital design.">
+    <title>3D Models &amp; Virtual Spaces | My Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --portfolio-bg: #111111;
+        --portfolio-red: #ff3b4e;
+        --portfolio-muted: #a7a7a7;
+      }
+
+      body {
+        animation: page-fade-in 0.5s ease both;
+        min-height: 100vh;
+        background-color: var(--portfolio-bg);
+        background-image: url("bg.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #f5f5f5;
+      }
+
+      @keyframes page-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .navbar {
+        background: rgba(17, 17, 17, 0.94);
+      }
+
+      .navbar-brand,
+      .nav-link.active,
+      .nav-link:hover,
+      .nav-link:focus {
+        color: var(--portfolio-red);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .navbar .navbar-nav .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: fit-content;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid rgba(255, 59, 78, 0.35);
+        background: rgba(255, 59, 78, 0.04);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .navbar .navbar-nav .nav-link::after {
+        content: "";
+        width: 0;
+        height: 1em;
+        background: var(--portfolio-red);
+        box-shadow: 0 0 0.6rem var(--portfolio-red);
+        opacity: 0;
+      }
+
+      .navbar .navbar-nav .nav-link:hover::after,
+      .navbar .navbar-nav .nav-link:focus-visible::after {
+        width: 0.55em;
+        opacity: 1;
+        animation: terminal-cursor 900ms steps(2, start) infinite;
+      }
+
+      .navbar .navbar-nav .nav-link:hover,
+      .navbar .navbar-nav .nav-link:focus-visible,
+      .navbar .navbar-nav .nav-link.active {
+        border-color: var(--portfolio-red);
+        background: rgba(255, 59, 78, 0.12);
+        box-shadow: 0 0 0.8rem rgba(255, 59, 78, 0.35);
+        color: var(--portfolio-red);
+      }
+
+      @keyframes terminal-cursor {
+        to { opacity: 0; }
+      }
+
+      .models-section {
+        min-height: calc(100vh - 72px);
+        background: transparent;
+      }
+
+      .models-content {
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid var(--portfolio-red);
+        border-radius: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(6px);
+      }
+
+      .eyebrow {
+        color: var(--portfolio-red);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .models-section h1 {
+        font-size: clamp(2.5rem, 7vw, 5.5rem);
+        font-weight: 800;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+
+      .models-section h1 span {
+        color: var(--portfolio-red);
+      }
+
+      .models-copy {
+        max-width: 640px;
+        color: var(--portfolio-muted);
+        font-size: clamp(1.05rem, 2vw, 1.2rem);
+        line-height: 1.75;
+      }
+
+      .project-img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border: 2px solid var(--portfolio-red);
+        background: #191919;
+      }
+
+      .gallery-trigger {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: zoom-in;
+      }
+
+      .lightbox-image {
+        display: block;
+        max-width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+        margin: 0 auto;
+      }
+
+      .work-caption {
+        color: var(--portfolio-muted);
+      }
+
+      .virtual-project h2 {
+        font-size: clamp(1.75rem, 4vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .virtual-project h2 span {
+        color: var(--portfolio-red);
+      }
+
+      .hologram-spec {
+        margin-top: 2rem;
+        color: #f5f5f5;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.7;
+        text-shadow: 0 0 0.75rem rgba(120, 225, 255, 0.45);
+        animation: hologram-float 5s ease-in-out infinite;
+      }
+
+      .hologram-spec p {
+        margin-bottom: 1rem;
+      }
+
+      .hologram-spec p:last-child {
+        margin-bottom: 0;
+      }
+
+      .hologram-spec strong {
+        color: var(--portfolio-red);
+      }
+
+      @keyframes hologram-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-0.5rem); }
+      }
+
+      .btn-project {
+        border-color: var(--portfolio-red);
+        background-color: var(--portfolio-red);
+        color: #111111;
+        font-weight: 700;
+      }
+
+      .btn-project:hover,
+      .btn-project:focus-visible {
+        border-color: #ff6574;
+        background-color: #ff6574;
+        color: #111111;
+      }
+
+      .next-page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2rem;
+        padding: 1rem 1.5rem;
+        border: 3px solid var(--portfolio-red);
+        background: transparent;
+        box-shadow: 0 0 1rem rgba(255, 59, 78, 0.3);
+        color: var(--portfolio-red);
+        font-family: "Courier New", Courier, monospace;
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-decoration: none;
+        transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .next-page-link:hover,
+      .next-page-link:focus-visible {
+        background-color: var(--portfolio-red);
+        box-shadow: 0 0 1.5rem rgba(255, 59, 78, 0.75);
+        color: #111111;
+        animation: next-page-glitch 350ms steps(2, end);
+      }
+
+      @keyframes next-page-glitch {
+        25% { transform: translateX(-2px); }
+        50% { transform: translateX(2px); }
+        75% { transform: translateX(-1px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body {
+          animation: none;
+        }
+
+        .navbar .navbar-nav .nav-link:hover::after,
+        .navbar .navbar-nav .nav-link:focus-visible::after {
+          animation: none;
+        }
+
+        .hologram-spec {
+          animation: none;
+        }
+
+        .next-page-link:hover,
+        .next-page-link:focus-visible {
+          animation: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary border-opacity-25 sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MY<span aria-hidden="true">/</span>PORTFOLIO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">[ HOME ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">[ ABOUT ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="glitch.html">[ GLITCH ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="meme.html">[ MEME ]</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="3d.html">[ 3D ]</a></li>
+            <li class="nav-item"><a class="nav-link" href="netart.html">[ NET ART ]</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="models-section py-5">
+        <div class="container py-lg-5">
+          <div class="models-content">
+            <p class="eyebrow mb-4">Building in three dimensions</p>
+            <h1 class="mb-4"><span>3D</span> Models &amp; Virtual Spaces</h1>
+            <p class="models-copy mb-5">
+              3D design lets me shape characters, objects, and spaces into immersive digital
+              experiences. I enjoy experimenting with form, lighting, and texture to bring
+              imaginative ideas to life.
+            </p>
+            <div class="row g-4">
+              <div class="col-12 col-md-6">
+                <figure class="mb-0">
+                  <button class="gallery-trigger rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#modelLightbox" data-image-src="kakashi.jpg" data-image-alt="3D model of Kakashi" aria-label="View 3D model of Kakashi full size">
+                    <img class="project-img rounded-3" src="kakashi.jpg" alt="3D model of Kakashi" loading="lazy">
+                  </button>
+                  <figcaption class="work-caption mt-3">Character model</figcaption>
+                </figure>
+              </div>
+              <div class="col-12 col-md-6">
+                <figure class="mb-0">
+                  <button class="gallery-trigger rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#modelLightbox" data-image-src="blender.jpg" data-image-alt="3D design created in Blender" aria-label="View Blender design full size">
+                    <img class="project-img rounded-3" src="blender.jpg" alt="3D design created in Blender" loading="lazy">
+                  </button>
+                  <figcaption class="work-caption mt-3">Blender project</figcaption>
+                </figure>
+              </div>
+            </div>
+            <section class="virtual-project mt-5 pt-5 border-top border-secondary border-opacity-25" aria-labelledby="virtual-project-title">
+              <button class="gallery-trigger rounded-3 mb-4" type="button" data-bs-toggle="modal" data-bs-target="#modelLightbox" data-image-src="virtual.jpg" data-image-alt="View of the Naruto Space virtual environment" aria-label="View Naruto Space environment full size">
+                <img class="project-img rounded-3" src="virtual.jpg" alt="View of the Naruto Space virtual environment" loading="lazy">
+              </button>
+              <h2 class="mb-3" id="virtual-project-title">Virtual Space: <span>Naruto Space</span></h2>
+              <p class="models-copy mb-4">
+                Naruto Space is an interactive 3D environment where you can explore a virtual
+                world inspired by the Naruto universe.
+              </p>
+              <a class="btn btn-lg btn-project px-4 py-3" href="https://newart.city/show/naruto-space-1">Enter the Project</a>
+            </section>
+            <section class="hologram-spec" aria-label="3D design specification">
+              <p><strong>PROJECT:</strong> 3D MODELS &amp; VIRTUAL SPACES.</p>
+              <p><strong>PROCESS:</strong> I shape characters and immersive environments through experiments with form, lighting, and texture.</p>
+            </section>
+            <a class="next-page-link" href="netart.html">NEXT: NET ART &gt;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal fade" id="modelLightbox" tabindex="-1" aria-labelledby="modelLightboxLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-dark border border-secondary">
+          <div class="modal-header border-secondary">
+            <h2 class="modal-title fs-5" id="modelLightboxLabel">3D portfolio image</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <img class="lightbox-image" src="" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const modelLightbox = document.getElementById("modelLightbox");
+      const lightboxImage = modelLightbox.querySelector(".lightbox-image");
+
+      modelLightbox.addEventListener("show.bs.modal", (event) => {
+        const trigger = event.relatedTarget;
+        if (!(trigger instanceof HTMLElement)) return;
+
+        lightboxImage.src = trigger.dataset.imageSrc;
+        lightboxImage.alt = trigger.dataset.imageAlt;
+      });
+    </script>
+  </body>
+</html>
